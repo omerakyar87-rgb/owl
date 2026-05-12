@@ -1,0 +1,119 @@
+:root {
+    --bg-dark: #0d0b14;
+    --sidebar-color: #120f1d;
+    --accent-purple: #8a2be2;
+    --accent-yellow: #f1b30c;
+    --accent-green: #37e411;
+    --text-white: #ffffff;
+    --text-gray: #7d7a8a;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.launcher-container { display: flex; height: 100vh; }
+
+/* Sidebar - Mor Temalı */
+.sidebar {
+    width: 70px;
+    background: var(--sidebar-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    border-right: 1px solid #1f1b2e;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, #f7dbce, #8d553f 55%, #211d1d);
+}
+
+.brand-logo {
+    background: var(--accent-purple);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+}
+
+.nav-item { color: var(--text-gray); font-size: 22px; margin: 15px 0; cursor: pointer; }
+.nav-item.active { color: var(--accent-purple); } /* Aktif ikon artık mor */
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    background: linear-gradient(180deg, rgba(13, 11, 20, 0.2) 0%, rgba(13, 11, 20, 0.9) 100%),
+                url('https://images.alphacoders.com/132/1327173.png') center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-nav { height: 60px; display: flex; align-items: center; padding: 0 40px; background: rgba(0,0,0,0.2); }
+.client-label { font-size: 11px; font-weight: 700; color: #3d3a4d; letter-spacing: 2px; margin-right: 40px; }
+.menu-list { display: flex; list-style: none; gap: 25px; }
+.menu-list li { font-size: 12px; font-weight: 700; color: var(--text-gray); cursor: pointer; text-transform: uppercase; }
+.menu-list li.active { color: white; border-bottom: 2px solid var(--accent-purple); padding-bottom: 5px; }
+
+/* Hero Section */
+.hero { flex: 1; padding: 120px 60px; }
+.hero-title { font-family: 'Oswald', sans-serif; font-size: 72px; line-height: 1.1; margin-bottom: 20px; }
+.outline { color: transparent; -webkit-text-stroke: 2px var(--accent-purple); } /* Outline artık mor */
+.hero-desc { color: var(--text-gray); font-size: 15px; max-width: 500px; }
+
+/* Footer */
+.bottom-bar { height: 110px; background: #000; display: flex; border-top: 1px solid #1a1a1a; }
+.meta-box { border-right: 1px solid #1a1a1a; padding: 0 40px; display: flex; align-items: center; gap: 15px; }
+.meta-box span { font-size: 24px; font-weight: 700; }
+.version-info { display: flex; align-items: center; padding-left: 20px; color: var(--text-gray); }
+.btn-launch-green { background: var(--accent-green); color: white; border: none; width: 180px; margin-left: auto; font-size: 32px; font-weight: 700; cursor: pointer; }
+
+/* Right Panel */
+.right-panel { width: 300px; background: #1a162a; padding: 40px 20px; border-left: 1px solid #1f1b2e; }
+.user-card { background: #231e38; padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 15px; }
+.user-card img { width: 45px; border-radius: 8px; }
+.name { display: block; font-weight: 700; }
+.action { font-size: 10px; color: var(--accent-purple); font-weight: 700; }
+.news-card { background: #231e38; padding: 15px; border-radius: 12px; border-left: 4px solid var(--accent-purple); margin-top: 20px; }
+.main-content {
+    flex: 1;
+    position: relative;
+    /* bakılcag.png'deki gibi alt kısmı koyu, görseli net gösteren yapı */
+    background-image: 
+        linear-gradient(to bottom, rgba(15, 12, 21, 0.3) 0%, rgba(15, 12, 21, 0.8) 70%, rgba(13, 11, 20, 1) 100%),
+        url('konulcag.png'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Yazıların görsel üzerinde daha belirgin olması için gölge ekleyelim */
+.hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 72px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Okunabilirliği artırır */
+}
+
+.outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent-purple);
+    /* bakılcag.png'deki o hafif parlama efekti */
+    filter: drop-shadow(0 0 5px rgba(138, 43, 226, 0.3));
+}
